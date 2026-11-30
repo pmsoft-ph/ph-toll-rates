@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -4843,16 +4843,16 @@
    "id": "cavitex",
    "name": "CAVITEX",
    "provider": "easytrip",
-   "effective": "2026-05-09",
+   "effective": "2026-10-28",
    "kind": "matrix",
    "source": "https://trb.gov.ph/index.php/toll-rates/cavitex-toll-rate",
    "plazas": [
-    "Merville",
-    "Taguig",
-    "Roxas Blvd.",
-    "Zapote",
     "Kawit",
-    "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)"
+    "Bacoor/Zapote",
+    "Parañaque/Sucat",
+    "Roxas Blvd.",
+    "Merville",
+    "Taguig"
    ],
    "fees": {
     "1": {
@@ -4862,33 +4862,33 @@
      "Taguig": {
       "Merville": 32,
       "Roxas Blvd.": 97,
-      "Zapote": 97,
-      "Kawit": 185,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 59
+      "Bacoor/Zapote": 97,
+      "Kawit": 200,
+      "Parañaque/Sucat": 59
      },
      "Roxas Blvd.": {
       "Taguig": 97,
-      "Zapote": 39,
-      "Kawit": 127,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 38
+      "Bacoor/Zapote": 39,
+      "Kawit": 142,
+      "Parañaque/Sucat": 38
      },
-     "Zapote": {
+     "Bacoor/Zapote": {
       "Taguig": 97,
       "Roxas Blvd.": 39,
-      "Kawit": 88,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 38
+      "Kawit": 103,
+      "Parañaque/Sucat": 38
      },
      "Kawit": {
-      "Taguig": 185,
-      "Roxas Blvd.": 127,
-      "Zapote": 88,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 126
+      "Taguig": 200,
+      "Roxas Blvd.": 142,
+      "Bacoor/Zapote": 103,
+      "Parañaque/Sucat": 141
      },
-     "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": {
+     "Parañaque/Sucat": {
       "Taguig": 59,
       "Roxas Blvd.": 38,
-      "Zapote": 38,
-      "Kawit": 126
+      "Bacoor/Zapote": 38,
+      "Kawit": 141
      }
     },
     "2": {
@@ -4898,33 +4898,33 @@
      "Taguig": {
       "Merville": 64,
       "Roxas Blvd.": 194,
-      "Zapote": 194,
-      "Kawit": 370,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 117
+      "Bacoor/Zapote": 194,
+      "Kawit": 401,
+      "Parañaque/Sucat": 117
      },
      "Roxas Blvd.": {
       "Taguig": 194,
-      "Zapote": 78,
-      "Kawit": 254,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 77
+      "Bacoor/Zapote": 78,
+      "Kawit": 285,
+      "Parañaque/Sucat": 77
      },
-     "Zapote": {
+     "Bacoor/Zapote": {
       "Taguig": 194,
       "Roxas Blvd.": 78,
-      "Kawit": 176,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 77
+      "Kawit": 207,
+      "Parañaque/Sucat": 77
      },
      "Kawit": {
-      "Taguig": 370,
-      "Roxas Blvd.": 254,
-      "Zapote": 176,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 253
+      "Taguig": 401,
+      "Roxas Blvd.": 285,
+      "Bacoor/Zapote": 207,
+      "Parañaque/Sucat": 284
      },
-     "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": {
+     "Parañaque/Sucat": {
       "Taguig": 117,
       "Roxas Blvd.": 77,
-      "Zapote": 77,
-      "Kawit": 253
+      "Bacoor/Zapote": 77,
+      "Kawit": 284
      }
     },
     "3": {
@@ -4934,38 +4934,40 @@
      "Taguig": {
       "Merville": 96,
       "Roxas Blvd.": 291,
-      "Zapote": 291,
-      "Kawit": 555,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 176
+      "Bacoor/Zapote": 291,
+      "Kawit": 601,
+      "Parañaque/Sucat": 176
      },
      "Roxas Blvd.": {
       "Taguig": 291,
-      "Zapote": 117,
-      "Kawit": 381,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 115
+      "Bacoor/Zapote": 117,
+      "Kawit": 427,
+      "Parañaque/Sucat": 115
      },
-     "Zapote": {
+     "Bacoor/Zapote": {
       "Taguig": 291,
       "Roxas Blvd.": 117,
-      "Kawit": 264,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 115
+      "Kawit": 310,
+      "Parañaque/Sucat": 115
      },
      "Kawit": {
-      "Taguig": 555,
-      "Roxas Blvd.": 381,
-      "Zapote": 264,
-      "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": 379
+      "Taguig": 601,
+      "Roxas Blvd.": 427,
+      "Bacoor/Zapote": 310,
+      "Parañaque/Sucat": 425
      },
-     "C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)": {
+     "Parañaque/Sucat": {
       "Taguig": 176,
       "Roxas Blvd.": 115,
-      "Zapote": 115,
-      "Kawit": 379
+      "Bacoor/Zapote": 115,
+      "Kawit": 425
      }
     }
    },
    "notes": [
-    "Includes the CAVITEX-C5 Link (Merville, Taguig, C5 Road Extension)."
+    "Includes the CAVITEX-C5 Link (Merville, Taguig).",
+    "Parañaque/Sucat is the C5 Road Extension/C.P. Garcia plaza (Sucat Road/Dr. A. Santos Ave).",
+    "Trips to or from Kawit include the R-1 Extension increase of 28 Oct 2026 (P15/P31/P46 by class), which TRB's table (09 May 2026) does not show yet."
    ]
   },
   {
@@ -4982,7 +4984,7 @@
     "Sta. Rosa-Tagaytay",
     "Laguna Boulevard",
     "Technopark",
-    "Greenfield"
+    "Greenfield/Mamplasan"
    ],
    "fees": {
     "1": {
@@ -4992,7 +4994,7 @@
       "Sta. Rosa-Tagaytay": 80,
       "Laguna Boulevard": 86,
       "Technopark": 101,
-      "Greenfield": 117
+      "Greenfield/Mamplasan": 117
      },
      "Silang Interchange": {
       "Governor's Drive": 35,
@@ -5000,7 +5002,7 @@
       "Sta. Rosa-Tagaytay": 45,
       "Laguna Boulevard": 51,
       "Technopark": 66,
-      "Greenfield": 81
+      "Greenfield/Mamplasan": 81
      },
      "Silang East": {
       "Governor's Drive": 53,
@@ -5008,7 +5010,7 @@
       "Sta. Rosa-Tagaytay": 27,
       "Laguna Boulevard": 33,
       "Technopark": 48,
-      "Greenfield": 64
+      "Greenfield/Mamplasan": 64
      },
      "Sta. Rosa-Tagaytay": {
       "Governor's Drive": 80,
@@ -5016,7 +5018,7 @@
       "Silang East": 27,
       "Laguna Boulevard": 14,
       "Technopark": 29,
-      "Greenfield": 44
+      "Greenfield/Mamplasan": 44
      },
      "Laguna Boulevard": {
       "Governor's Drive": 86,
@@ -5024,7 +5026,7 @@
       "Silang East": 33,
       "Sta. Rosa-Tagaytay": 14,
       "Technopark": 15,
-      "Greenfield": 30
+      "Greenfield/Mamplasan": 30
      },
      "Technopark": {
       "Governor's Drive": 101,
@@ -5033,7 +5035,7 @@
       "Sta. Rosa-Tagaytay": 29,
       "Laguna Boulevard": 15
      },
-     "Greenfield": {
+     "Greenfield/Mamplasan": {
       "Governor's Drive": 117,
       "Silang Interchange": 81,
       "Silang East": 64,
@@ -5048,7 +5050,7 @@
       "Sta. Rosa-Tagaytay": 161,
       "Laguna Boulevard": 173,
       "Technopark": 203,
-      "Greenfield": 234
+      "Greenfield/Mamplasan": 234
      },
      "Silang Interchange": {
       "Governor's Drive": 70,
@@ -5056,7 +5058,7 @@
       "Sta. Rosa-Tagaytay": 90,
       "Laguna Boulevard": 102,
       "Technopark": 132,
-      "Greenfield": 163
+      "Greenfield/Mamplasan": 163
      },
      "Silang East": {
       "Governor's Drive": 106,
@@ -5064,7 +5066,7 @@
       "Sta. Rosa-Tagaytay": 55,
       "Laguna Boulevard": 67,
       "Technopark": 97,
-      "Greenfield": 128
+      "Greenfield/Mamplasan": 128
      },
      "Sta. Rosa-Tagaytay": {
       "Governor's Drive": 161,
@@ -5072,7 +5074,7 @@
       "Silang East": 55,
       "Laguna Boulevard": 29,
       "Technopark": 59,
-      "Greenfield": 89
+      "Greenfield/Mamplasan": 89
      },
      "Laguna Boulevard": {
       "Governor's Drive": 173,
@@ -5080,7 +5082,7 @@
       "Silang East": 67,
       "Sta. Rosa-Tagaytay": 29,
       "Technopark": 30,
-      "Greenfield": 60
+      "Greenfield/Mamplasan": 60
      },
      "Technopark": {
       "Governor's Drive": 203,
@@ -5089,7 +5091,7 @@
       "Sta. Rosa-Tagaytay": 59,
       "Laguna Boulevard": 30
      },
-     "Greenfield": {
+     "Greenfield/Mamplasan": {
       "Governor's Drive": 234,
       "Silang Interchange": 163,
       "Silang East": 128,
@@ -5104,7 +5106,7 @@
       "Sta. Rosa-Tagaytay": 242,
       "Laguna Boulevard": 260,
       "Technopark": 305,
-      "Greenfield": 351
+      "Greenfield/Mamplasan": 351
      },
      "Silang Interchange": {
       "Governor's Drive": 106,
@@ -5112,7 +5114,7 @@
       "Sta. Rosa-Tagaytay": 136,
       "Laguna Boulevard": 153,
       "Technopark": 199,
-      "Greenfield": 244
+      "Greenfield/Mamplasan": 244
      },
      "Silang East": {
       "Governor's Drive": 159,
@@ -5120,7 +5122,7 @@
       "Sta. Rosa-Tagaytay": 83,
       "Laguna Boulevard": 100,
       "Technopark": 146,
-      "Greenfield": 192
+      "Greenfield/Mamplasan": 192
      },
      "Sta. Rosa-Tagaytay": {
       "Governor's Drive": 242,
@@ -5128,7 +5130,7 @@
       "Silang East": 83,
       "Laguna Boulevard": 43,
       "Technopark": 89,
-      "Greenfield": 134
+      "Greenfield/Mamplasan": 134
      },
      "Laguna Boulevard": {
       "Governor's Drive": 260,
@@ -5136,7 +5138,7 @@
       "Silang East": 100,
       "Sta. Rosa-Tagaytay": 43,
       "Technopark": 45,
-      "Greenfield": 91
+      "Greenfield/Mamplasan": 91
      },
      "Technopark": {
       "Governor's Drive": 305,
@@ -5145,7 +5147,7 @@
       "Sta. Rosa-Tagaytay": 89,
       "Laguna Boulevard": 45
      },
-     "Greenfield": {
+     "Greenfield/Mamplasan": {
       "Governor's Drive": 351,
       "Silang Interchange": 244,
       "Silang East": 192,
@@ -5195,6 +5197,16 @@
    {
     "network": "tplex",
     "plaza": "La Paz"
+   }
+  ],
+  [
+   {
+    "network": "calax",
+    "plaza": "Greenfield/Mamplasan"
+   },
+   {
+    "network": "skyway-slex-mcx",
+    "plaza": "Mamplasan"
    }
   ]
  ]

@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 4
+VERSION = 5
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -26,7 +26,7 @@ NETWORKS = {
     'naiax-expressway': dict(id='naiax', name='NAIAX', provider='autosweep', effective=None, kind='flat'),
     'star-tollway-toll-rate': dict(id='star', name='STAR Tollway', provider='autosweep', effective='2026-07-01', kind='matrix'),
     'tplex-toll-rate': dict(id='tplex', name='TPLEX', provider='autosweep', effective=None, kind='matrix'),
-    'cavitex-toll-rate': dict(id='cavitex', name='CAVITEX', provider='easytrip', effective='2026-05-09', kind='matrix'),
+    'cavitex-toll-rate': dict(id='cavitex', name='CAVITEX', provider='easytrip', effective='2026-10-28', kind='matrix'),
     'calax': dict(id='calax', name='CALAX', provider='easytrip', effective='2026-08-09', kind='matrix'),
 }
 
@@ -54,12 +54,16 @@ NAMES = {
         'Balintawak-A.Bonifacio': 'A.Bonifacio-Balintawak',
     },
     'tplex': {'Pozorrubbio': 'Pozorrubio'},
-    'calax': {'Sta-Rosa-Tagaytay': 'Sta. Rosa-Tagaytay'},
-    # TRB labels this plaza two ways in the same table (row vs column); the
-    # fees match cell for cell, so it is one plaza.
+    # Greenfield is the Mamplasan interchange with SLEX; drivers know it by
+    # both names.
+    'calax': {'Sta-Rosa-Tagaytay': 'Sta. Rosa-Tagaytay', 'Greenfield': 'Greenfield/Mamplasan'},
+    # TRB labels the Sucat plaza two ways in the same table (row vs column);
+    # the fees match cell for cell, so it is one plaza. Named the way
+    # drivers (and the plaza signs) call them.
     'cavitex': {
-        'Sucat Road /Dr. A Santos Avenue': 'C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)',
-        'C5 Road Extension/C.P. Garcia': 'C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)',
+        'Sucat Road /Dr. A Santos Avenue': 'Parañaque/Sucat',
+        'C5 Road Extension/C.P. Garcia': 'Parañaque/Sucat',
+        'Zapote': 'Bacoor/Zapote',
     },
 }
 
@@ -79,8 +83,28 @@ NOTES = {
     'tplex': [
         'Class 3 Moncada to La Paz is P396 as published; the class 1 fee (P99) suggests about P297, so it may be a TRB typo.',
     ],
-    'cavitex': ['Includes the CAVITEX-C5 Link (Merville, Taguig, C5 Road Extension).'],
+    'cavitex': [
+        'Includes the CAVITEX-C5 Link (Merville, Taguig).',
+        'Parañaque/Sucat is the C5 Road Extension/C.P. Garcia plaza (Sucat Road/Dr. A. Santos Ave).',
+        'Trips to or from Kawit include the R-1 Extension increase of 28 Oct 2026 (P15/P31/P46 by class), which TRB\'s table (09 May 2026) does not show yet.',
+    ],
 }
+
+# Road order where TRB's table doesn't give it (its CAVITEX columns jump
+# between the C5 Link and the main line).
+ORDER = {
+    'cavitex': ['Kawit', 'Bacoor/Zapote', 'Parañaque/Sucat', 'Roxas Blvd.', 'Merville', 'Taguig'],
+}
+
+# Changes TRB has approved that its rate page doesn't show yet. Each adds
+# a fixed amount per class to every trip to or from one plaza. Drop an
+# entry once the TRB table itself includes it.
+ADJUSTMENTS = [
+    # CAVITEX R-1 Extension (Zapote-Kawit), final tranche, effective
+    # 28 Oct 2026: class 1 P88 -> P103, class 2 P176 -> P207, class 3
+    # P264 -> P310. Every Kawit trip crosses that section.
+    dict(network='cavitex', plaza='Kawit', add={'1': 15, '2': 31, '3': 46}),
+]
 
 
 # Where one network's plaza leads straight onto another's, so a trip can
@@ -92,6 +116,7 @@ LINKS = [
     (('skyway-3', 'NLEX'), ('nlex-sctex', 'Balintawak')),
     (('skyway-slex-mcx', 'Sto. Tomas'), ('star', 'Sto. Tomas')),
     (('nlex-sctex', 'Tarlac'), ('tplex', 'La Paz')),
+    (('calax', 'Greenfield/Mamplasan'), ('skyway-slex-mcx', 'Mamplasan')),
 ]
 
 
@@ -176,7 +201,22 @@ def build(source_path):
                             if old is not None and old != v:
                                 warnings.append(f'{meta["id"]} class {cls}: {x} -> {y} is both {old} and {v}')
                             fees[cls][x][y] = v
+            for adj in ADJUSTMENTS:
+                if adj['network'] != meta['id']:
+                    continue
+                if adj['plaza'] not in plazas:
+                    warnings.append(f'adjustment: {adj["plaza"]} is not a plaza of {meta["id"]}')
+                for cls, add in adj['add'].items():
+                    for x, byExit in fees.get(cls, {}).items():
+                        for y in byExit:
+                            if adj['plaza'] in (x, y):
+                                byExit[y] += add
             net['plazas'] = road_order(tables, name, plazas)
+            if meta['id'] in ORDER:
+                if sorted(ORDER[meta['id']]) != sorted(net['plazas']):
+                    warnings.append(f'{meta["id"]}: ORDER does not list its plazas')
+                else:
+                    net['plazas'] = ORDER[meta['id']]
             net['fees'] = fees
         if meta['id'] in NOTES:
             net['notes'] = NOTES[meta['id']]

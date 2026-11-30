@@ -44,5 +44,7 @@ matrices, as one JSON file for apps to download.
    existing copy).
 2. In `tools/build.py`, bump `VERSION` and set the changed page's
    `effective` date.
-3. `python3 tools/build.py source/trb_YYYY-MM-DD.txt`, read any warnings,
+3. If TRB approved a change its page doesn't show yet, add it to
+   `ADJUSTMENTS` (and remove it once the table catches up).
+4. `python3 tools/build.py source/trb_YYYY-MM-DD.txt`, read any warnings,
    check the diff, commit and push.
