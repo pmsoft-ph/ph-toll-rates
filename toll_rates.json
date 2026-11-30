@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -4140,6 +4140,9 @@
      },
      "Plaza Dilao": {
       "Buendia": 105
+     },
+     "Quirino": {
+      "Buendia": 105
      }
     },
     "2": {
@@ -4180,6 +4183,9 @@
       "Quezon Avenue": 258
      },
      "Plaza Dilao": {
+      "Buendia": 210
+     },
+     "Quirino": {
       "Buendia": 210
      }
     },
@@ -4222,13 +4228,17 @@
      },
      "Plaza Dilao": {
       "Buendia": 315
+     },
+     "Quirino": {
+      "Buendia": 315
      }
     }
    },
    "notes": [
     "Fees differ by direction; only the published direction is listed.",
     "TRB table is dated 2021-07-01; check it is still current.",
-    "Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 (P129 for class 1); those two take the northbound fee, P258/P387, as Toll PH does."
+    "Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 (P129 for class 1); those two take the northbound fee, P258/P387, as Toll PH does.",
+    "Quirino southbound to Buendia is not in TRB's table; it takes the northbound fee, P105/P210/P315, as Toll PH does."
    ]
   },
   {

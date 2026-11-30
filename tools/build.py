@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 9
+VERSION = 10
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -80,6 +80,7 @@ NOTES = {
         'Fees differ by direction; only the published direction is listed.',
         'TRB table is dated 2021-07-01; check it is still current.',
         'Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 (P129 for class 1); those two take the northbound fee, P258/P387, as Toll PH does.',
+        'Quirino southbound to Buendia is not in TRB\'s table; it takes the northbound fee, P105/P210/P315, as Toll PH does.',
     ],
     'tplex': [
         'Class 3 Moncada to La Paz is P297 here; TRB publishes P396, which looks like a typo (class 3 is three times class 1, P99, on every other TPLEX trip).',
@@ -190,14 +191,18 @@ ADJUSTMENTS = [
 ]
 
 
-# Cells TRB leaves blank on a directional page, filled from the same trip
-# the other way, for the classes that have no fee. Only where every other
+# Trips TRB's directional table leaves out, priced as the same trip the
+# other way, for the classes that have no fee. Only where every other
 # priced pair on that page costs the same both ways. Drop an entry once
 # TRB's table has the fees.
 FROM_REVERSE = [
     # Skyway Stage 3 southbound Balintawak to Quezon Avenue: P129 for
     # class 1, blank for classes 2 and 3. Northbound is P129/P258/P387.
     dict(network='skyway-3', entry='A.Bonifacio-Balintawak', exit='Quezon Avenue'),
+    # Skyway Stage 3 southbound entry at Quirino, opened after TRB's 2021
+    # table (Toll PH added it on 21 Jul 2026, at the northbound fee):
+    # Buendia to Quirino is P105/P210/P315.
+    dict(network='skyway-3', entry='Quirino', exit='Buendia'),
 ]
 
 
