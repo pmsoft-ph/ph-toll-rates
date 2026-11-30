@@ -39,6 +39,10 @@ matrices, as one JSON file for apps to download.
   `tools/build.py` matches each plaza-to-plaza trip to one of TRB's fees
   (plazas as Toll PH lists them), so they come out as `directional` and
   `matrix`. Their TRB `options` are kept in the file for reference.
+- New kinds or vehicle classes: the RFID PH app skips a network whose
+  `kind` it doesn't know, and fees for a class it doesn't know, and still
+  uses the rest of the file. Anything else malformed makes it keep the copy
+  it already has.
 - **Across networks the fees add up:** a trip from SLEX onto STAR pays the
   SLEX part and the STAR part.
 - `links`: pairs of `{network, plaza}` where one network leads straight onto
