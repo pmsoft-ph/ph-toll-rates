@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 5
+VERSION = 6
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -83,6 +83,13 @@ NOTES = {
     'tplex': [
         'Class 3 Moncada to La Paz is P396 as published; the class 1 fee (P99) suggests about P297, so it may be a TRB typo.',
     ],
+    'naiax': [
+        'TRB gives only a Short Segment and a Full fee; which plaza-to-plaza trip is which follows Toll PH.',
+    ],
+    'nlex-slex-connector': [
+        'TRB gives one fee for any trip; it applies between any two plazas.',
+        'Not linked to NLEX yet: the NLEX Harbor Link between them is not on TRB\'s pages.',
+    ],
     'cavitex': [
         'Includes the CAVITEX-C5 Link (Merville, Taguig).',
         'Parañaque/Sucat is the C5 Road Extension/C.P. Garcia plaza (Sucat Road/Dr. A. Santos Ave).',
@@ -94,6 +101,55 @@ NOTES = {
 # between the C5 Link and the main line).
 ORDER = {
     'cavitex': ['Kawit', 'Bacoor/Zapote', 'Parañaque/Sucat', 'Roxas Blvd.', 'Merville', 'Taguig'],
+}
+
+# TRB prices NAIAX and the NLEX-SLEX Connector by trip type only ("Short
+# Segment"/"Full", or one fee for any trip), with no plazas. To let apps
+# pick them as an entry or exit, each plaza-to-plaza trip below is matched
+# to one of TRB's fees. The plazas and which trip is which come from
+# Toll PH (toll.ph/matrix, Nov 2026); the peso amounts stay TRB's.
+# (entry, exit, TRB option name, also the other way round)
+PLAZA_TRIPS = {
+    'naiax': dict(
+        plazas=['Skyway-NAIAX Interchange', 'Andrews Ave./Terminal 3', 'Aurora Blvd. (Tramo)', 'NAIA Terminal 1', 'NAIA Terminal 2', 'NAIA Terminal 3', 'Entertainment City', 'Macapagal Blvd.', 'CAVITEX'],
+        trips=[
+            ('Skyway-NAIAX Interchange', 'Andrews Ave./Terminal 3', 'Short Segment', True),
+            ('Skyway-NAIAX Interchange', 'NAIA Terminal 1', 'Full', True),
+            ('Skyway-NAIAX Interchange', 'NAIA Terminal 2', 'Full', True),
+            ('Skyway-NAIAX Interchange', 'Entertainment City', 'Full', True),
+            ('Skyway-NAIAX Interchange', 'Macapagal Blvd.', 'Full', True),
+            ('Skyway-NAIAX Interchange', 'CAVITEX', 'Full', True),
+            ('Andrews Ave./Terminal 3', 'NAIA Terminal 1', 'Full', True),
+            ('Andrews Ave./Terminal 3', 'NAIA Terminal 2', 'Full', True),
+            ('Andrews Ave./Terminal 3', 'CAVITEX', 'Full', True),
+            ('Andrews Ave./Terminal 3', 'Entertainment City', 'Full', True),
+            ('Andrews Ave./Terminal 3', 'Macapagal Blvd.', 'Full', True),
+            ('NAIA Terminal 1', 'Macapagal Blvd.', 'Short Segment', True),
+            ('NAIA Terminal 1', 'Entertainment City', 'Short Segment', True),
+            ('NAIA Terminal 1', 'CAVITEX', 'Short Segment', True),
+            ('NAIA Terminal 2', 'Macapagal Blvd.', 'Short Segment', True),
+            ('NAIA Terminal 2', 'Entertainment City', 'Short Segment', True),
+            ('NAIA Terminal 2', 'CAVITEX', 'Short Segment', True),
+            ('NAIA Terminal 1', 'NAIA Terminal 3', 'Full', False),
+            ('NAIA Terminal 2', 'NAIA Terminal 3', 'Full', False),
+            ('CAVITEX', 'NAIA Terminal 3', 'Full', False),
+            ('Entertainment City', 'NAIA Terminal 3', 'Full', False),
+            ('Macapagal Blvd.', 'NAIA Terminal 3', 'Full', False),
+            ('Aurora Blvd. (Tramo)', 'NAIA Terminal 1', 'Full', False),
+            ('Aurora Blvd. (Tramo)', 'CAVITEX', 'Full', False),
+            ('Aurora Blvd. (Tramo)', 'Macapagal Blvd.', 'Full', False),
+            ('Aurora Blvd. (Tramo)', 'NAIA Terminal 2', 'Full', False),
+            ('Aurora Blvd. (Tramo)', 'Entertainment City', 'Full', False),
+        ],
+    ),
+    'nlex-slex-connector': dict(
+        plazas=['C-3 Road/5th Ave.', 'España', 'Magsaysay'],
+        trips=[
+            ('Magsaysay', 'España', 'Any trip', True),
+            ('Magsaysay', 'C-3 Road/5th Ave.', 'Any trip', True),
+            ('España', 'C-3 Road/5th Ave.', 'Any trip', True),
+        ],
+    ),
 }
 
 # Changes TRB has approved that its rate page doesn't show yet. Each adds
@@ -117,6 +173,10 @@ LINKS = [
     (('skyway-slex-mcx', 'Sto. Tomas'), ('star', 'Sto. Tomas')),
     (('nlex-sctex', 'Tarlac'), ('tplex', 'La Paz')),
     (('calax', 'Greenfield/Mamplasan'), ('skyway-slex-mcx', 'Mamplasan')),
+    # TRB's "Skyway" plaza charges the same as Toll PH's Skyway-NAIAX
+    # Interchange, fee for fee.
+    (('naiax', 'Skyway-NAIAX Interchange'), ('skyway-slex-mcx', 'Skyway')),
+    (('naiax', 'CAVITEX'), ('cavitex', 'Roxas Blvd.')),
 ]
 
 
@@ -217,6 +277,21 @@ def build(source_path):
                     warnings.append(f'{meta["id"]}: ORDER does not list its plazas')
                 else:
                     net['plazas'] = ORDER[meta['id']]
+            net['fees'] = fees
+        if meta['id'] in PLAZA_TRIPS:
+            spec = PLAZA_TRIPS[meta['id']]
+            by_name = {o['name']: o['fees'] for o in net['options']}
+            fees = {}
+            for a, b, option, both in spec['trips']:
+                if option not in by_name or a not in spec['plazas'] or b not in spec['plazas']:
+                    warnings.append(f'{meta["id"]}: bad trip {a} -> {b} ({option})')
+                    continue
+                for cls, fee in by_name[option].items():
+                    for x, y in [(a, b), (b, a)] if both else [(a, b)]:
+                        fees.setdefault(cls, {}).setdefault(x, {})[y] = fee
+            one_way = any(not both for *_, both in spec['trips'])
+            net['kind'] = 'directional' if one_way else 'matrix'
+            net['plazas'] = spec['plazas']
             net['fees'] = fees
         if meta['id'] in NOTES:
             net['notes'] = NOTES[meta['id']]

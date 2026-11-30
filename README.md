@@ -29,8 +29,13 @@ matrices, as one JSON file for apps to download.
 ```
 
 - `matrix`: same fee both ways; `fees[class][entry][exit]`.
-- `directional`: only the published direction is listed (Skyway Stage 3).
-- `flat`: `options[].fees[class]`, no entry/exit (NAIAX, NLEX-SLEX Connector).
+- `directional`: only the listed direction has a fee (Skyway Stage 3,
+  NAIAX).
+- `flat`: `options[].fees[class]`, no entry/exit. None at the moment: TRB
+  prices NAIAX and the NLEX-SLEX Connector this way, but `PLAZA_TRIPS` in
+  `tools/build.py` matches each plaza-to-plaza trip to one of TRB's fees
+  (plazas as Toll PH lists them), so they come out as `directional` and
+  `matrix`. Their TRB `options` are kept in the file for reference.
 - **Across networks the fees add up:** a trip from SLEX onto STAR pays the
   SLEX part and the STAR part.
 - `links`: pairs of `{network, plaza}` where one network leads straight onto

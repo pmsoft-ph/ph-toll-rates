@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -4179,7 +4179,7 @@
    "name": "NLEX-SLEX Connector",
    "provider": "easytrip",
    "effective": "2024-10-15",
-   "kind": "flat",
+   "kind": "matrix",
    "source": "https://trb.gov.ph/index.php/toll-rates/nlex-slex-connector-road-toll-rate",
    "options": [
     {
@@ -4190,6 +4190,59 @@
       "3": 418
      }
     }
+   ],
+   "plazas": [
+    "C-3 Road/5th Ave.",
+    "España",
+    "Magsaysay"
+   ],
+   "fees": {
+    "1": {
+     "Magsaysay": {
+      "España": 119,
+      "C-3 Road/5th Ave.": 119
+     },
+     "España": {
+      "Magsaysay": 119,
+      "C-3 Road/5th Ave.": 119
+     },
+     "C-3 Road/5th Ave.": {
+      "Magsaysay": 119,
+      "España": 119
+     }
+    },
+    "2": {
+     "Magsaysay": {
+      "España": 299,
+      "C-3 Road/5th Ave.": 299
+     },
+     "España": {
+      "Magsaysay": 299,
+      "C-3 Road/5th Ave.": 299
+     },
+     "C-3 Road/5th Ave.": {
+      "Magsaysay": 299,
+      "España": 299
+     }
+    },
+    "3": {
+     "Magsaysay": {
+      "España": 418,
+      "C-3 Road/5th Ave.": 418
+     },
+     "España": {
+      "Magsaysay": 418,
+      "C-3 Road/5th Ave.": 418
+     },
+     "C-3 Road/5th Ave.": {
+      "Magsaysay": 418,
+      "España": 418
+     }
+    }
+   },
+   "notes": [
+    "TRB gives one fee for any trip; it applies between any two plazas.",
+    "Not linked to NLEX yet: the NLEX Harbor Link between them is not on TRB's pages."
    ]
   },
   {
@@ -4197,7 +4250,7 @@
    "name": "NAIAX",
    "provider": "autosweep",
    "effective": null,
-   "kind": "flat",
+   "kind": "directional",
    "source": "https://trb.gov.ph/index.php/toll-rates/naiax-expressway",
    "options": [
     {
@@ -4216,6 +4269,208 @@
       "3": 134
      }
     }
+   ],
+   "plazas": [
+    "Skyway-NAIAX Interchange",
+    "Andrews Ave./Terminal 3",
+    "Aurora Blvd. (Tramo)",
+    "NAIA Terminal 1",
+    "NAIA Terminal 2",
+    "NAIA Terminal 3",
+    "Entertainment City",
+    "Macapagal Blvd.",
+    "CAVITEX"
+   ],
+   "fees": {
+    "1": {
+     "Skyway-NAIAX Interchange": {
+      "Andrews Ave./Terminal 3": 35,
+      "NAIA Terminal 1": 45,
+      "NAIA Terminal 2": 45,
+      "Entertainment City": 45,
+      "Macapagal Blvd.": 45,
+      "CAVITEX": 45
+     },
+     "Andrews Ave./Terminal 3": {
+      "Skyway-NAIAX Interchange": 35,
+      "NAIA Terminal 1": 45,
+      "NAIA Terminal 2": 45,
+      "CAVITEX": 45,
+      "Entertainment City": 45,
+      "Macapagal Blvd.": 45
+     },
+     "NAIA Terminal 1": {
+      "Skyway-NAIAX Interchange": 45,
+      "Andrews Ave./Terminal 3": 45,
+      "Macapagal Blvd.": 35,
+      "Entertainment City": 35,
+      "CAVITEX": 35,
+      "NAIA Terminal 3": 45
+     },
+     "NAIA Terminal 2": {
+      "Skyway-NAIAX Interchange": 45,
+      "Andrews Ave./Terminal 3": 45,
+      "Macapagal Blvd.": 35,
+      "Entertainment City": 35,
+      "CAVITEX": 35,
+      "NAIA Terminal 3": 45
+     },
+     "Entertainment City": {
+      "Skyway-NAIAX Interchange": 45,
+      "Andrews Ave./Terminal 3": 45,
+      "NAIA Terminal 1": 35,
+      "NAIA Terminal 2": 35,
+      "NAIA Terminal 3": 45
+     },
+     "Macapagal Blvd.": {
+      "Skyway-NAIAX Interchange": 45,
+      "Andrews Ave./Terminal 3": 45,
+      "NAIA Terminal 1": 35,
+      "NAIA Terminal 2": 35,
+      "NAIA Terminal 3": 45
+     },
+     "CAVITEX": {
+      "Skyway-NAIAX Interchange": 45,
+      "Andrews Ave./Terminal 3": 45,
+      "NAIA Terminal 1": 35,
+      "NAIA Terminal 2": 35,
+      "NAIA Terminal 3": 45
+     },
+     "Aurora Blvd. (Tramo)": {
+      "NAIA Terminal 1": 45,
+      "CAVITEX": 45,
+      "Macapagal Blvd.": 45,
+      "NAIA Terminal 2": 45,
+      "Entertainment City": 45
+     }
+    },
+    "2": {
+     "Skyway-NAIAX Interchange": {
+      "Andrews Ave./Terminal 3": 69,
+      "NAIA Terminal 1": 90,
+      "NAIA Terminal 2": 90,
+      "Entertainment City": 90,
+      "Macapagal Blvd.": 90,
+      "CAVITEX": 90
+     },
+     "Andrews Ave./Terminal 3": {
+      "Skyway-NAIAX Interchange": 69,
+      "NAIA Terminal 1": 90,
+      "NAIA Terminal 2": 90,
+      "CAVITEX": 90,
+      "Entertainment City": 90,
+      "Macapagal Blvd.": 90
+     },
+     "NAIA Terminal 1": {
+      "Skyway-NAIAX Interchange": 90,
+      "Andrews Ave./Terminal 3": 90,
+      "Macapagal Blvd.": 69,
+      "Entertainment City": 69,
+      "CAVITEX": 69,
+      "NAIA Terminal 3": 90
+     },
+     "NAIA Terminal 2": {
+      "Skyway-NAIAX Interchange": 90,
+      "Andrews Ave./Terminal 3": 90,
+      "Macapagal Blvd.": 69,
+      "Entertainment City": 69,
+      "CAVITEX": 69,
+      "NAIA Terminal 3": 90
+     },
+     "Entertainment City": {
+      "Skyway-NAIAX Interchange": 90,
+      "Andrews Ave./Terminal 3": 90,
+      "NAIA Terminal 1": 69,
+      "NAIA Terminal 2": 69,
+      "NAIA Terminal 3": 90
+     },
+     "Macapagal Blvd.": {
+      "Skyway-NAIAX Interchange": 90,
+      "Andrews Ave./Terminal 3": 90,
+      "NAIA Terminal 1": 69,
+      "NAIA Terminal 2": 69,
+      "NAIA Terminal 3": 90
+     },
+     "CAVITEX": {
+      "Skyway-NAIAX Interchange": 90,
+      "Andrews Ave./Terminal 3": 90,
+      "NAIA Terminal 1": 69,
+      "NAIA Terminal 2": 69,
+      "NAIA Terminal 3": 90
+     },
+     "Aurora Blvd. (Tramo)": {
+      "NAIA Terminal 1": 90,
+      "CAVITEX": 90,
+      "Macapagal Blvd.": 90,
+      "NAIA Terminal 2": 90,
+      "Entertainment City": 90
+     }
+    },
+    "3": {
+     "Skyway-NAIAX Interchange": {
+      "Andrews Ave./Terminal 3": 104,
+      "NAIA Terminal 1": 134,
+      "NAIA Terminal 2": 134,
+      "Entertainment City": 134,
+      "Macapagal Blvd.": 134,
+      "CAVITEX": 134
+     },
+     "Andrews Ave./Terminal 3": {
+      "Skyway-NAIAX Interchange": 104,
+      "NAIA Terminal 1": 134,
+      "NAIA Terminal 2": 134,
+      "CAVITEX": 134,
+      "Entertainment City": 134,
+      "Macapagal Blvd.": 134
+     },
+     "NAIA Terminal 1": {
+      "Skyway-NAIAX Interchange": 134,
+      "Andrews Ave./Terminal 3": 134,
+      "Macapagal Blvd.": 104,
+      "Entertainment City": 104,
+      "CAVITEX": 104,
+      "NAIA Terminal 3": 134
+     },
+     "NAIA Terminal 2": {
+      "Skyway-NAIAX Interchange": 134,
+      "Andrews Ave./Terminal 3": 134,
+      "Macapagal Blvd.": 104,
+      "Entertainment City": 104,
+      "CAVITEX": 104,
+      "NAIA Terminal 3": 134
+     },
+     "Entertainment City": {
+      "Skyway-NAIAX Interchange": 134,
+      "Andrews Ave./Terminal 3": 134,
+      "NAIA Terminal 1": 104,
+      "NAIA Terminal 2": 104,
+      "NAIA Terminal 3": 134
+     },
+     "Macapagal Blvd.": {
+      "Skyway-NAIAX Interchange": 134,
+      "Andrews Ave./Terminal 3": 134,
+      "NAIA Terminal 1": 104,
+      "NAIA Terminal 2": 104,
+      "NAIA Terminal 3": 134
+     },
+     "CAVITEX": {
+      "Skyway-NAIAX Interchange": 134,
+      "Andrews Ave./Terminal 3": 134,
+      "NAIA Terminal 1": 104,
+      "NAIA Terminal 2": 104,
+      "NAIA Terminal 3": 134
+     },
+     "Aurora Blvd. (Tramo)": {
+      "NAIA Terminal 1": 134,
+      "CAVITEX": 134,
+      "Macapagal Blvd.": 134,
+      "NAIA Terminal 2": 134,
+      "Entertainment City": 134
+     }
+    }
+   },
+   "notes": [
+    "TRB gives only a Short Segment and a Full fee; which plaza-to-plaza trip is which follows Toll PH."
    ]
   },
   {
@@ -5207,6 +5462,26 @@
    {
     "network": "skyway-slex-mcx",
     "plaza": "Mamplasan"
+   }
+  ],
+  [
+   {
+    "network": "naiax",
+    "plaza": "Skyway-NAIAX Interchange"
+   },
+   {
+    "network": "skyway-slex-mcx",
+    "plaza": "Skyway"
+   }
+  ],
+  [
+   {
+    "network": "naiax",
+    "plaza": "CAVITEX"
+   },
+   {
+    "network": "cavitex",
+    "plaza": "Roxas Blvd."
    }
   ]
  ]
