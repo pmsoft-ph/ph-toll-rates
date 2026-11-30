@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 8
+VERSION = 9
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -79,10 +79,10 @@ NOTES = {
     'skyway-3': [
         'Fees differ by direction; only the published direction is listed.',
         'TRB table is dated 2021-07-01; check it is still current.',
-        'Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 but P129 for class 1, as published.',
+        'Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 (P129 for class 1); those two take the northbound fee, P258/P387, as Toll PH does.',
     ],
     'tplex': [
-        'Class 3 Moncada to La Paz is P396 as published; the class 1 fee (P99) suggests about P297, so it may be a TRB typo.',
+        'Class 3 Moncada to La Paz is P297 here; TRB publishes P396, which looks like a typo (class 3 is three times class 1, P99, on every other TPLEX trip).',
     ],
     'naiax': [
         'TRB gives only a Short Segment and a Full fee; which plaza-to-plaza trip is which follows Toll PH.',
@@ -190,6 +190,27 @@ ADJUSTMENTS = [
 ]
 
 
+# Cells TRB leaves blank on a directional page, filled from the same trip
+# the other way, for the classes that have no fee. Only where every other
+# priced pair on that page costs the same both ways. Drop an entry once
+# TRB's table has the fees.
+FROM_REVERSE = [
+    # Skyway Stage 3 southbound Balintawak to Quezon Avenue: P129 for
+    # class 1, blank for classes 2 and 3. Northbound is P129/P258/P387.
+    dict(network='skyway-3', entry='A.Bonifacio-Balintawak', exit='Quezon Avenue'),
+]
+
+
+# Fees TRB publishes that are plainly typos, each replaced with the fee
+# its class pattern gives. `published` is what TRB shows: if TRB changes
+# that cell, the build warns and the entry should be dropped.
+CORRECTIONS = [
+    # TPLEX class 3 is exactly three times class 1 on every other trip;
+    # Moncada-La Paz is P99 for class 1, so P297, not P396.
+    dict(network='tplex', cls='3', entry='Moncada', exit='La Paz', published=396, fee=297),
+]
+
+
 # Where one network's plaza leads straight onto another's, so a trip can
 # carry on without leaving the expressways. Each pair is (network id,
 # plaza) on both sides and works both ways. Only connections we are sure
@@ -288,6 +309,30 @@ def build(source_path):
                             if old is not None and old != v:
                                 warnings.append(f'{meta["id"]} class {cls}: {x} -> {y} is both {old} and {v}')
                             fees[cls][x][y] = v
+            for fix in CORRECTIONS:
+                if fix['network'] != meta['id']:
+                    continue
+                pairs = [(fix['entry'], fix['exit'])]
+                if meta['kind'] != 'directional':
+                    pairs.append((fix['exit'], fix['entry']))
+                for x, y in pairs:
+                    row = fees.get(fix['cls'], {}).get(x, {})
+                    if row.get(y) != fix['published']:
+                        warnings.append(f'correction: TRB now has {row.get(y)} for {x} -> {y} class {fix["cls"]} on {meta["id"]}, not {fix["published"]}')
+                        continue
+                    row[y] = fix['fee']
+            for gap in FROM_REVERSE:
+                if gap['network'] != meta['id']:
+                    continue
+                filled = False
+                for cls, byEntry in fees.items():
+                    row = byEntry.setdefault(gap['entry'], {})
+                    back = byEntry.get(gap['exit'], {}).get(gap['entry'])
+                    if gap['exit'] not in row and back is not None:
+                        row[gap['exit']] = back
+                        filled = True
+                if not filled:
+                    warnings.append(f'from reverse: nothing to fill for {gap["entry"]} -> {gap["exit"]} on {meta["id"]}')
             for adj in ADJUSTMENTS:
                 if adj['network'] != meta['id']:
                     continue

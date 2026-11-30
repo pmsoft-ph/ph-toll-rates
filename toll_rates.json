@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -4176,7 +4176,8 @@
      "A.Bonifacio-Balintawak": {
       "E. Rodriguez": 258,
       "Plaza Azul/Nagtahan": 528,
-      "Buendia": 528
+      "Buendia": 528,
+      "Quezon Avenue": 258
      },
      "Plaza Dilao": {
       "Buendia": 210
@@ -4216,7 +4217,8 @@
      "A.Bonifacio-Balintawak": {
       "E. Rodriguez": 387,
       "Plaza Azul/Nagtahan": 792,
-      "Buendia": 792
+      "Buendia": 792,
+      "Quezon Avenue": 387
      },
      "Plaza Dilao": {
       "Buendia": 315
@@ -4226,7 +4228,7 @@
    "notes": [
     "Fees differ by direction; only the published direction is listed.",
     "TRB table is dated 2021-07-01; check it is still current.",
-    "Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 but P129 for class 1, as published."
+    "Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 (P129 for class 1); those two take the northbound fee, P258/P387, as Toll PH does."
    ]
   },
   {
@@ -5027,7 +5029,7 @@
       "Victoria": 91,
       "Gerona": 175,
       "Paniqui": 237,
-      "Moncada": 396,
+      "Moncada": 297,
       "Carmen": 492,
       "Urdaneta": 648,
       "Binalonan": 704,
@@ -5060,7 +5062,7 @@
       "Rosario": 697
      },
      "Moncada": {
-      "La Paz": 396,
+      "La Paz": 297,
       "Victoria": 206,
       "Gerona": 122,
       "Paniqui": 60,
@@ -5146,7 +5148,7 @@
     }
    },
    "notes": [
-    "Class 3 Moncada to La Paz is P396 as published; the class 1 fee (P99) suggests about P297, so it may be a TRB typo."
+    "Class 3 Moncada to La Paz is P297 here; TRB publishes P396, which looks like a typo (class 3 is three times class 1, P99, on every other TPLEX trip)."
    ]
   },
   {
