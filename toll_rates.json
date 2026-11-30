@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -4112,7 +4112,8 @@
      "Plaza Azul/Nagtahan": {
       "Quezon Avenue": 264,
       "A.Bonifacio-Balintawak": 264,
-      "NLEX": 264
+      "NLEX": 264,
+      "Buendia": 105
      },
      "E. Rodriguez": {
       "Quezon Avenue": 129,
@@ -4142,7 +4143,10 @@
       "Buendia": 105
      },
      "Quirino": {
-      "Buendia": 105
+      "Buendia": 105,
+      "Quezon Avenue": 264,
+      "A.Bonifacio-Balintawak": 264,
+      "NLEX": 264
      }
     },
     "2": {
@@ -4156,7 +4160,8 @@
      "Plaza Azul/Nagtahan": {
       "Quezon Avenue": 528,
       "A.Bonifacio-Balintawak": 528,
-      "NLEX": 528
+      "NLEX": 528,
+      "Buendia": 210
      },
      "E. Rodriguez": {
       "Quezon Avenue": 258,
@@ -4186,7 +4191,10 @@
       "Buendia": 210
      },
      "Quirino": {
-      "Buendia": 210
+      "Buendia": 210,
+      "Quezon Avenue": 528,
+      "A.Bonifacio-Balintawak": 528,
+      "NLEX": 528
      }
     },
     "3": {
@@ -4200,7 +4208,8 @@
      "Plaza Azul/Nagtahan": {
       "Quezon Avenue": 792,
       "A.Bonifacio-Balintawak": 792,
-      "NLEX": 792
+      "NLEX": 792,
+      "Buendia": 315
      },
      "E. Rodriguez": {
       "Quezon Avenue": 387,
@@ -4230,7 +4239,10 @@
       "Buendia": 315
      },
      "Quirino": {
-      "Buendia": 315
+      "Buendia": 315,
+      "Quezon Avenue": 792,
+      "A.Bonifacio-Balintawak": 792,
+      "NLEX": 792
      }
     }
    },
@@ -4238,7 +4250,8 @@
     "Fees differ by direction; only the published direction is listed.",
     "TRB table is dated 2021-07-01; check it is still current.",
     "Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 (P129 for class 1); those two take the northbound fee, P258/P387, as Toll PH does.",
-    "Quirino southbound to Buendia is not in TRB's table; it takes the northbound fee, P105/P210/P315, as Toll PH does."
+    "Quirino and Plaza Azul/Nagtahan southbound to Buendia are not in TRB's table; they take the northbound fee, P105/P210/P315, as Toll PH does.",
+    "Quirino northbound to Quezon Avenue, A.Bonifacio-Balintawak or NLEX is not in TRB's table; P264/P528/P792 is Toll PH's fee (the same as from Buendia)."
    ]
   },
   {

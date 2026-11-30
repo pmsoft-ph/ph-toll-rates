@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 10
+VERSION = 11
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -80,7 +80,8 @@ NOTES = {
         'Fees differ by direction; only the published direction is listed.',
         'TRB table is dated 2021-07-01; check it is still current.',
         'Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 (P129 for class 1); those two take the northbound fee, P258/P387, as Toll PH does.',
-        'Quirino southbound to Buendia is not in TRB\'s table; it takes the northbound fee, P105/P210/P315, as Toll PH does.',
+        'Quirino and Plaza Azul/Nagtahan southbound to Buendia are not in TRB\'s table; they take the northbound fee, P105/P210/P315, as Toll PH does.',
+        'Quirino northbound to Quezon Avenue, A.Bonifacio-Balintawak or NLEX is not in TRB\'s table; P264/P528/P792 is Toll PH\'s fee (the same as from Buendia).',
     ],
     'tplex': [
         'Class 3 Moncada to La Paz is P297 here; TRB publishes P396, which looks like a typo (class 3 is three times class 1, P99, on every other TPLEX trip).',
@@ -203,6 +204,21 @@ FROM_REVERSE = [
     # table (Toll PH added it on 21 Jul 2026, at the northbound fee):
     # Buendia to Quirino is P105/P210/P315.
     dict(network='skyway-3', entry='Quirino', exit='Buendia'),
+    # Southbound entry at Plaza Azul/Nagtahan, likewise: Toll PH prices
+    # Nagtahan to Buendia at the northbound fee, P105/P210/P315.
+    dict(network='skyway-3', entry='Plaza Azul/Nagtahan', exit='Buendia'),
+]
+
+
+# Fees TRB's table doesn't have at all, taken from Toll PH (toll.ph,
+# data of 8 Nov 2026). Each is skipped with a warning if TRB's table
+# ever lists that trip, so TRB's own fee wins.
+FROM_TOLL_PH = [
+    # Skyway Stage 3 northbound entry at Quirino: the full Buendia fee,
+    # as from Buendia itself.
+    dict(network='skyway-3', entry='Quirino', exit='Quezon Avenue', fees={'1': 264, '2': 528, '3': 792}),
+    dict(network='skyway-3', entry='Quirino', exit='A.Bonifacio-Balintawak', fees={'1': 264, '2': 528, '3': 792}),
+    dict(network='skyway-3', entry='Quirino', exit='NLEX', fees={'1': 264, '2': 528, '3': 792}),
 ]
 
 
@@ -338,6 +354,18 @@ def build(source_path):
                         filled = True
                 if not filled:
                     warnings.append(f'from reverse: nothing to fill for {gap["entry"]} -> {gap["exit"]} on {meta["id"]}')
+            for extra in FROM_TOLL_PH:
+                if extra['network'] != meta['id']:
+                    continue
+                for p in (extra['entry'], extra['exit']):
+                    if p not in plazas:
+                        warnings.append(f'from Toll PH: {p} is not a plaza of {meta["id"]}')
+                for cls, fee in extra['fees'].items():
+                    row = fees.setdefault(cls, {}).setdefault(extra['entry'], {})
+                    if extra['exit'] in row:
+                        warnings.append(f'from Toll PH: TRB now has {extra["entry"]} -> {extra["exit"]} class {cls} ({row[extra["exit"]]}); drop the entry')
+                        continue
+                    row[extra['exit']] = fee
             for adj in ADJUSTMENTS:
                 if adj['network'] != meta['id']:
                     continue
