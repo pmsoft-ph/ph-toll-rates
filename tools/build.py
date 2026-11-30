@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 3
+VERSION = 4
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -81,6 +81,18 @@ NOTES = {
     ],
     'cavitex': ['Includes the CAVITEX-C5 Link (Merville, Taguig, C5 Road Extension).'],
 }
+
+
+# Where one network's plaza leads straight onto another's, so a trip can
+# carry on without leaving the expressways. Each pair is (network id,
+# plaza) on both sides and works both ways. Only connections we are sure
+# of are listed: a wrong one would add a fee the driver never pays.
+LINKS = [
+    (('skyway-slex-mcx', 'Skyway'), ('skyway-3', 'Buendia')),
+    (('skyway-3', 'NLEX'), ('nlex-sctex', 'Balintawak')),
+    (('skyway-slex-mcx', 'Sto. Tomas'), ('star', 'Sto. Tomas')),
+    (('nlex-sctex', 'Tarlac'), ('tplex', 'La Paz')),
+]
 
 
 def num(cell):
@@ -182,7 +194,14 @@ def build(source_path):
         },
         'howFeesAdd': 'Look up entry and exit within one network. A trip across networks pays each network for its own part.',
         'networks': networks,
+        'links': [],
     }
+    plazas = {n['id']: set(n.get('plazas', [])) for n in networks}
+    for a, b in LINKS:
+        for net, plaza in (a, b):
+            if plaza not in plazas.get(net, ()):
+                warnings.append(f'link: {plaza} is not a plaza of {net}')
+        doc['links'].append([{'network': a[0], 'plaza': a[1]}, {'network': b[0], 'plaza': b[1]}])
     return doc, warnings
 
 

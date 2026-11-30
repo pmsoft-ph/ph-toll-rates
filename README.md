@@ -33,6 +33,10 @@ matrices, as one JSON file for apps to download.
 - `flat`: `options[].fees[class]`, no entry/exit (NAIAX, NLEX-SLEX Connector).
 - **Across networks the fees add up:** a trip from SLEX onto STAR pays the
   SLEX part and the STAR part.
+- `links`: pairs of `{network, plaza}` where one network leads straight onto
+  another (e.g. SLEX Sto. Tomas and STAR Sto. Tomas), both ways. Apps use them
+  to route a trip across networks. Only connections we're sure of are listed
+  (`LINKS` in `tools/build.py`).
 
 ## Updating
 

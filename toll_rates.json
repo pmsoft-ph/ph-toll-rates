@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -5155,5 +5155,47 @@
     }
    }
   }
+ ],
+ "links": [
+  [
+   {
+    "network": "skyway-slex-mcx",
+    "plaza": "Skyway"
+   },
+   {
+    "network": "skyway-3",
+    "plaza": "Buendia"
+   }
+  ],
+  [
+   {
+    "network": "skyway-3",
+    "plaza": "NLEX"
+   },
+   {
+    "network": "nlex-sctex",
+    "plaza": "Balintawak"
+   }
+  ],
+  [
+   {
+    "network": "skyway-slex-mcx",
+    "plaza": "Sto. Tomas"
+   },
+   {
+    "network": "star",
+    "plaza": "Sto. Tomas"
+   }
+  ],
+  [
+   {
+    "network": "nlex-sctex",
+    "plaza": "Tarlac"
+   },
+   {
+    "network": "tplex",
+    "plaza": "La Paz"
+   }
+  ]
  ]
 }
