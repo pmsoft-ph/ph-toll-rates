@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -4216,9 +4216,6 @@
       "3": 134
      }
     }
-   ],
-   "notes": [
-    "No effective date on the TRB page."
    ]
   },
   {
@@ -4839,7 +4836,6 @@
     }
    },
    "notes": [
-    "No effective date on the TRB page.",
     "Class 3 Moncada to La Paz is P396 as published; the class 1 fee (P99) suggests about P297, so it may be a TRB typo."
    ]
   },

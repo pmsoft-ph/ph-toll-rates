@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 2
+VERSION = 3
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -77,10 +77,8 @@ NOTES = {
         'Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 but P129 for class 1, as published.',
     ],
     'tplex': [
-        'No effective date on the TRB page.',
         'Class 3 Moncada to La Paz is P396 as published; the class 1 fee (P99) suggests about P297, so it may be a TRB typo.',
     ],
-    'naiax': ['No effective date on the TRB page.'],
     'cavitex': ['Includes the CAVITEX-C5 Link (Merville, Taguig, C5 Road Extension).'],
 }
 
