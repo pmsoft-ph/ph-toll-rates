@@ -1,0 +1,176 @@
+"""Builds toll_rates.json from a copy of the TRB toll-rate pages.
+
+    python3 tools/build.py source/trb_YYYY-MM-DD.txt
+
+The source file is the TRB tables as published (one block per page, cells
+separated by "|", blank = no fee). When TRB changes a rate: save a new
+source copy, bump VERSION, update the page's effective date in NETWORKS,
+run this, check the diff and the warnings it prints, then commit.
+"""
+import json
+import re
+import sys
+
+# Bump on every published change. The app only takes a file whose version
+# is higher than the one it has.
+VERSION = 1
+
+TRB = 'https://trb.gov.ph/index.php/toll-rates/'
+
+# One entry per TRB page. provider = which RFID sticker the plazas read.
+NETWORKS = {
+    'nlex-toll-rate': dict(id='nlex-sctex', name='NLEX-SCTEX', provider='easytrip', effective='2026-01-20', kind='matrix'),
+    'slex-toll-rate': dict(id='skyway-slex-mcx', name='Skyway-SLEX-MCX', provider='autosweep', effective='2026-07-01', kind='matrix'),
+    'metro-manila-skyway-stage-3': dict(id='skyway-3', name='Skyway Stage 3', provider='autosweep', effective='2021-07-01', kind='directional'),
+    'nlex-slex-connector-road-toll-rate': dict(id='nlex-slex-connector', name='NLEX-SLEX Connector', provider='easytrip', effective='2024-10-15', kind='flat'),
+    'naiax-expressway': dict(id='naiax', name='NAIAX', provider='autosweep', effective=None, kind='flat'),
+    'star-tollway-toll-rate': dict(id='star', name='STAR Tollway', provider='autosweep', effective='2026-07-01', kind='matrix'),
+    'tplex-toll-rate': dict(id='tplex', name='TPLEX', provider='autosweep', effective=None, kind='matrix'),
+    'cavitex-toll-rate': dict(id='cavitex', name='CAVITEX', provider='easytrip', effective='2026-05-09', kind='matrix'),
+    'calax': dict(id='calax', name='CALAX', provider='easytrip', effective='2026-08-09', kind='matrix'),
+}
+
+# TRB's column codes and spelling variants -> one plaza name per network.
+NAMES = {
+    'nlex-sctex': {
+        'BWK': 'Balintawak', 'MIN': 'Mindanao Avenue', 'KAR': 'Karuhatan', 'VAL': 'Valenzuela',
+        'MEY': 'Meycauayan', 'MAR': 'Marilao', 'CDV': 'Ciudad de Victoria', 'BOC': 'Bocaue',
+        'TAM': 'Tambubong', 'BAL': 'Balagtas', 'STR': 'Sta. Rita', 'PUL': 'Pulilan',
+        'SNM': 'San Simon', 'SNF': 'San Fernando', 'MXC': 'Mexico', 'ANG': 'Angeles', 'DAU': 'Dau',
+        'TIPO/SFEX': 'Tipo/SFEX', 'DIN': 'Dinalupihan', 'FLOR': 'Floridablanca', 'PORAC': 'Porac',
+        'CLARK S': 'Clark South', 'MAB': 'Mabalacat (Mabiga)', 'CLARK N': 'Clark North',
+        'DOLORES': 'Dolores', 'N.CLARK C': 'Bamban (New Clark City)', 'CONC': 'Concepcion',
+        'S. MIGUEL': 'San Miguel', 'TARLAC': 'Tarlac',
+    },
+    'skyway-slex-mcx': {
+        'SKY': 'Skyway', 'MAG': 'Magallanes', 'C-5': 'C-5', 'BIC': 'Bicutan', 'SUC': 'Sucat',
+        'ALA': 'Alabang', 'FIL': 'Filinvest', 'MCX': "Muntinlupa-Cavite X'way",
+        'SUS HTS': 'Susana Heights', 'SNP': 'San Pedro', 'SWOODS': 'Southwoods', 'CAR': 'Carmona',
+        'MAM': 'Mamplasan', 'STR': 'Sta. Rosa', 'ABI': 'ABI/Greenfield', 'CAB': 'Cabuyao',
+        'SIL': 'Silangan', 'CAL': 'Calamba', 'STOMAS': 'Sto. Tomas',
+    },
+    'skyway-3': {
+        'Quezon Ave.': 'Quezon Avenue', 'E.Rodriguez': 'E. Rodriguez',
+        'Balintawak-A.Bonifacio': 'A.Bonifacio-Balintawak',
+    },
+    'tplex': {'Pozorrubbio': 'Pozorrubio'},
+    'calax': {'Sta-Rosa-Tagaytay': 'Sta. Rosa-Tagaytay'},
+    # TRB labels this plaza two ways in the same table (row vs column); the
+    # fees match cell for cell, so it is one plaza.
+    'cavitex': {
+        'Sucat Road /Dr. A Santos Avenue': 'C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)',
+        'C5 Road Extension/C.P. Garcia': 'C5 Road Extension/C.P. Garcia (Sucat Rd/Dr. A. Santos Ave)',
+    },
+}
+
+NOTES = {
+    'nlex-sctex': [
+        'One integrated matrix: a trip within NLEX and SCTEX pays once.',
+        'Balintawak to Marilao is an open system: one flat fee whichever of those plazas you use.',
+        'Tabang and Sta. Ines appear only as rows in the TRB table (no column of their own).',
+        'TRB lists a fee from Tipo/SFEX to Tipo/SFEX (P47 class 1); kept as published.',
+    ],
+    'skyway-slex-mcx': ['One integrated matrix covering Skyway Stages 1-2, SLEX and MCX.'],
+    'skyway-3': [
+        'Fees differ by direction; only the published direction is listed.',
+        'TRB table is dated 2021-07-01; check it is still current.',
+        'Southbound Balintawak to Quezon Avenue is blank for classes 2 and 3 but P129 for class 1, as published.',
+    ],
+    'tplex': [
+        'No effective date on the TRB page.',
+        'Class 3 Moncada to La Paz is P396 as published; the class 1 fee (P99) suggests about P297, so it may be a TRB typo.',
+    ],
+    'naiax': ['No effective date on the TRB page.'],
+    'cavitex': ['Includes the CAVITEX-C5 Link (Merville, Taguig, C5 Road Extension).'],
+}
+
+
+def num(cell):
+    cell = cell.replace('P', '').replace(',', '').strip()
+    try:
+        v = float(cell)
+    except ValueError:
+        return None
+    return int(v) if v == int(v) else v
+
+
+def tables_of(block):
+    out = []
+    for t in re.findall(r'\[TABLE\]\n(.*?)\n\[/TABLE\]', block, re.S):
+        out.append([line.split('|') for line in t.split('\n')])
+    return out
+
+
+def build(source_path):
+    text = open(source_path, encoding='utf-8').read()
+    blocks = {}
+    for block in text.split('##### ')[1:]:
+        key = block.split('\n', 1)[0].strip()
+        blocks[key] = block
+    networks, warnings = [], []
+    for page, meta in NETWORKS.items():
+        if page not in blocks:
+            warnings.append(f'{page}: missing from source')
+            continue
+        tables = tables_of(blocks[page])
+        names = NAMES.get(meta['id'], {})
+        name = lambda s: names.get(s.strip(), s.strip())
+        net = dict(meta, source=TRB + page)
+        if meta['kind'] == 'flat':
+            if meta['id'] == 'naiax':
+                rows = tables[0][1:]
+                net['options'] = [{'name': r[0], 'fees': {str(c): num(r[c]) for c in (1, 2, 3)}} for r in rows]
+            else:
+                net['options'] = [{'name': 'Any trip', 'fees': {r[0].split()[-1]: num(r[1]) for r in tables[0]}}]
+        else:
+            fees, plazas = {}, []
+            per_class = 2 if meta['kind'] == 'directional' else 1
+            for i, t in enumerate(tables):
+                cls = str(i // per_class + 1)
+                cols = [name(c) for c in t[0]]
+                for r in t[1:]:
+                    a = name(r[0])
+                    for j, cell in enumerate(r[1:], 1):
+                        v = num(cell)
+                        if v is None or j >= len(cols):
+                            continue
+                        b = cols[j]
+                        for p in (a, b):
+                            if p not in plazas:
+                                plazas.append(p)
+                        pairs = [(a, b)] if meta['kind'] == 'directional' else [(a, b), (b, a)]
+                        for x, y in pairs:
+                            old = fees.setdefault(cls, {}).setdefault(x, {}).get(y)
+                            if old is not None and old != v:
+                                warnings.append(f'{meta["id"]} class {cls}: {x} -> {y} is both {old} and {v}')
+                            fees[cls][x][y] = v
+            net['plazas'] = plazas
+            net['fees'] = fees
+        if meta['id'] in NOTES:
+            net['notes'] = NOTES[meta['id']]
+        networks.append(net)
+    doc = {
+        'version': VERSION,
+        'source': TRB,
+        'sourceCopy': source_path.split('/')[-1],
+        'currency': 'PHP',
+        'vatInclusive': True,
+        'classes': {
+            '1': 'Cars, jeepneys, pick-ups, vans; 2 axles, up to 7 ft',
+            '2': 'Buses, 2-axle trucks over 7 ft, light vehicles with more than 2 axles',
+            '3': 'Trucks with 3 or more axles over 7 ft',
+        },
+        'howFeesAdd': 'Look up entry and exit within one network. A trip across networks pays each network for its own part.',
+        'networks': networks,
+    }
+    return doc, warnings
+
+
+if __name__ == '__main__':
+    doc, warnings = build(sys.argv[1])
+    with open('toll_rates.json', 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    for w in warnings:
+        print('WARNING', w)
+    print(f'version {doc["version"]}: ' + ', '.join(f'{n["name"]} ({len(n.get("plazas", n.get("options", [])))})' for n in doc['networks']))
