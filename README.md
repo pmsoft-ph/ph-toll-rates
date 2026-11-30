@@ -6,6 +6,11 @@ matrices, as one JSON file for apps to download.
 - **Data:** [`toll_rates.json`](toll_rates.json)
 - **Source:** <https://trb.gov.ph/index.php/toll-rates/>, VAT inclusive.
   The copy each version was built from is in [`source/`](source).
+- Where TRB publishes nothing, a few fees come from
+  [Toll PH](https://toll.ph) and are noted in each network's `notes`: the
+  NLEX Harbor Link, and Skyway Stage 3 entries and exits added after TRB's
+  2021 table. `tools/build.py` lists every fee that isn't TRB's as printed
+  (`CORRECTIONS`, `FROM_REVERSE`, `FROM_TOLL_PH`, `TOLL_PH_NETWORKS`).
 - Not affiliated with the TRB or any toll operator. Check the TRB pages
   before relying on a fee.
 

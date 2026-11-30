@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 11
+VERSION = 12
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -91,7 +91,7 @@ NOTES = {
     ],
     'nlex-slex-connector': [
         'TRB gives one fee for any trip; it applies between any two plazas.',
-        'Not linked to NLEX yet: the NLEX Harbor Link between them is not on TRB\'s pages.',
+        'Reaches NLEX through the NLEX Harbor Link (C-3 Road/5th Ave.), whose fees TRB does not publish; see that network.',
     ],
     'cavitex': [
         'Includes the CAVITEX-C5 Link (Merville, Taguig).',
@@ -219,6 +219,39 @@ FROM_TOLL_PH = [
     dict(network='skyway-3', entry='Quirino', exit='Quezon Avenue', fees={'1': 264, '2': 528, '3': 792}),
     dict(network='skyway-3', entry='Quirino', exit='A.Bonifacio-Balintawak', fees={'1': 264, '2': 528, '3': 792}),
     dict(network='skyway-3', entry='Quirino', exit='NLEX', fees={'1': 264, '2': 528, '3': 792}),
+    # And a southbound exit at Quirino, at the same fee.
+    dict(network='skyway-3', entry='Quezon Avenue', exit='Quirino', fees={'1': 264, '2': 528, '3': 792}),
+    dict(network='skyway-3', entry='A.Bonifacio-Balintawak', exit='Quirino', fees={'1': 264, '2': 528, '3': 792}),
+    dict(network='skyway-3', entry='NLEX', exit='Quirino', fees={'1': 264, '2': 528, '3': 792}),
+]
+
+
+# Networks TRB publishes no page for, taken whole from Toll PH (toll.ph,
+# data of 8 Nov 2026), and placed after the network named in `after`.
+# Each trip in `trips` is (plaza, plaza, {class: fee}) and works both ways.
+_HARBOR = {'1': 79, '2': 199, '3': 238}
+TOLL_PH_NETWORKS = [
+    dict(
+        after='nlex-slex-connector',
+        meta=dict(id='nlex-harbor-link', name='NLEX Harbor Link', provider='easytrip', effective=None, kind='matrix'),
+        source='https://toll.ph/matrix',
+        plazas=['Karuhatan/Valenzuela', 'Harbor Link Interchange', 'C-3 Road/5th Ave.', 'Malabon/Dagat-Dagatan', 'R-10/Port of Manila'],
+        trips=[
+            ('Karuhatan/Valenzuela', 'C-3 Road/5th Ave.', _HARBOR),
+            ('Karuhatan/Valenzuela', 'Malabon/Dagat-Dagatan', _HARBOR),
+            ('Karuhatan/Valenzuela', 'R-10/Port of Manila', _HARBOR),
+            # Toll PH has P0 for class 1 here, against P199/P238 for
+            # classes 2 and 3 - the same as from Karuhatan/Valenzuela,
+            # whose class 1 fee is P79.
+            ('Harbor Link Interchange', 'C-3 Road/5th Ave.', _HARBOR),
+            ('Harbor Link Interchange', 'R-10/Port of Manila', _HARBOR),
+        ],
+        notes=[
+            'TRB publishes no Harbor Link page; plazas and fees are Toll PH\'s (toll.ph, 8 Nov 2026).',
+            'Toll PH has P0 for class 1 from Harbor Link Interchange; P79 here, the same as from Karuhatan/Valenzuela (classes 2 and 3 match it too).',
+            'Toll PH lists no fee from Harbor Link Interchange to Malabon/Dagat-Dagatan, nor between C-3, Malabon and R-10.',
+        ],
+    ),
 ]
 
 
@@ -238,6 +271,9 @@ CORRECTIONS = [
 # of are listed: a wrong one would add a fee the driver never pays.
 LINKS = [
     (('skyway-slex-mcx', 'Skyway'), ('skyway-3', 'Buendia')),
+    # The Harbor Link's two ends, as Toll PH links them.
+    (('nlex-harbor-link', 'Harbor Link Interchange'), ('nlex-sctex', 'Karuhatan')),
+    (('nlex-harbor-link', 'C-3 Road/5th Ave.'), ('nlex-slex-connector', 'C-3 Road/5th Ave.')),
     (('skyway-3', 'NLEX'), ('nlex-sctex', 'Balintawak')),
     (('skyway-slex-mcx', 'Sto. Tomas'), ('star', 'Sto. Tomas')),
     (('nlex-sctex', 'Tarlac'), ('tplex', 'La Paz')),
@@ -406,6 +442,20 @@ def build(source_path):
         if meta['id'] in NOTES:
             net['notes'] = NOTES[meta['id']]
         networks.append(net)
+    for extra in TOLL_PH_NETWORKS:
+        net = dict(extra['meta'], source=extra['source'], plazas=list(extra['plazas']))
+        fees = {}
+        for a, b, by_class in extra['trips']:
+            for p in (a, b):
+                if p not in net['plazas']:
+                    warnings.append(f'{net["id"]}: {p} is not one of its plazas')
+            for cls, fee in by_class.items():
+                fees.setdefault(cls, {}).setdefault(a, {})[b] = fee
+                fees[cls].setdefault(b, {})[a] = fee
+        net['fees'] = fees
+        net['notes'] = extra['notes']
+        at = next((i + 1 for i, n in enumerate(networks) if n['id'] == extra['after']), len(networks))
+        networks.insert(at, net)
     doc = {
         'version': VERSION,
         'source': TRB,

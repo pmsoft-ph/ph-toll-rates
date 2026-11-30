@@ -1,5 +1,5 @@
 {
- "version": 11,
+ "version": 12,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -4125,19 +4125,22 @@
       "NLEX": 129,
       "E. Rodriguez": 129,
       "Plaza Azul/Nagtahan": 264,
-      "Buendia": 264
+      "Buendia": 264,
+      "Quirino": 264
      },
      "NLEX": {
       "Quezon Avenue": 129,
       "E. Rodriguez": 129,
       "Plaza Azul/Nagtahan": 264,
-      "Buendia": 264
+      "Buendia": 264,
+      "Quirino": 264
      },
      "A.Bonifacio-Balintawak": {
       "Quezon Avenue": 129,
       "E. Rodriguez": 129,
       "Plaza Azul/Nagtahan": 264,
-      "Buendia": 264
+      "Buendia": 264,
+      "Quirino": 264
      },
      "Plaza Dilao": {
       "Buendia": 105
@@ -4173,19 +4176,22 @@
       "NLEX": 258,
       "E. Rodriguez": 258,
       "Plaza Azul/Nagtahan": 528,
-      "Buendia": 528
+      "Buendia": 528,
+      "Quirino": 528
      },
      "NLEX": {
       "Quezon Avenue": 258,
       "E. Rodriguez": 258,
       "Plaza Azul/Nagtahan": 528,
-      "Buendia": 528
+      "Buendia": 528,
+      "Quirino": 528
      },
      "A.Bonifacio-Balintawak": {
       "E. Rodriguez": 258,
       "Plaza Azul/Nagtahan": 528,
       "Buendia": 528,
-      "Quezon Avenue": 258
+      "Quezon Avenue": 258,
+      "Quirino": 528
      },
      "Plaza Dilao": {
       "Buendia": 210
@@ -4221,19 +4227,22 @@
       "NLEX": 387,
       "E. Rodriguez": 387,
       "Plaza Azul/Nagtahan": 792,
-      "Buendia": 792
+      "Buendia": 792,
+      "Quirino": 792
      },
      "NLEX": {
       "Quezon Avenue": 387,
       "E. Rodriguez": 387,
       "Plaza Azul/Nagtahan": 792,
-      "Buendia": 792
+      "Buendia": 792,
+      "Quirino": 792
      },
      "A.Bonifacio-Balintawak": {
       "E. Rodriguez": 387,
       "Plaza Azul/Nagtahan": 792,
       "Buendia": 792,
-      "Quezon Avenue": 387
+      "Quezon Avenue": 387,
+      "Quirino": 792
      },
      "Plaza Dilao": {
       "Buendia": 315
@@ -4322,7 +4331,95 @@
    },
    "notes": [
     "TRB gives one fee for any trip; it applies between any two plazas.",
-    "Not linked to NLEX yet: the NLEX Harbor Link between them is not on TRB's pages."
+    "Reaches NLEX through the NLEX Harbor Link (C-3 Road/5th Ave.), whose fees TRB does not publish; see that network."
+   ]
+  },
+  {
+   "id": "nlex-harbor-link",
+   "name": "NLEX Harbor Link",
+   "provider": "easytrip",
+   "effective": null,
+   "kind": "matrix",
+   "source": "https://toll.ph/matrix",
+   "plazas": [
+    "Karuhatan/Valenzuela",
+    "Harbor Link Interchange",
+    "C-3 Road/5th Ave.",
+    "Malabon/Dagat-Dagatan",
+    "R-10/Port of Manila"
+   ],
+   "fees": {
+    "1": {
+     "Karuhatan/Valenzuela": {
+      "C-3 Road/5th Ave.": 79,
+      "Malabon/Dagat-Dagatan": 79,
+      "R-10/Port of Manila": 79
+     },
+     "C-3 Road/5th Ave.": {
+      "Karuhatan/Valenzuela": 79,
+      "Harbor Link Interchange": 79
+     },
+     "Malabon/Dagat-Dagatan": {
+      "Karuhatan/Valenzuela": 79
+     },
+     "R-10/Port of Manila": {
+      "Karuhatan/Valenzuela": 79,
+      "Harbor Link Interchange": 79
+     },
+     "Harbor Link Interchange": {
+      "C-3 Road/5th Ave.": 79,
+      "R-10/Port of Manila": 79
+     }
+    },
+    "2": {
+     "Karuhatan/Valenzuela": {
+      "C-3 Road/5th Ave.": 199,
+      "Malabon/Dagat-Dagatan": 199,
+      "R-10/Port of Manila": 199
+     },
+     "C-3 Road/5th Ave.": {
+      "Karuhatan/Valenzuela": 199,
+      "Harbor Link Interchange": 199
+     },
+     "Malabon/Dagat-Dagatan": {
+      "Karuhatan/Valenzuela": 199
+     },
+     "R-10/Port of Manila": {
+      "Karuhatan/Valenzuela": 199,
+      "Harbor Link Interchange": 199
+     },
+     "Harbor Link Interchange": {
+      "C-3 Road/5th Ave.": 199,
+      "R-10/Port of Manila": 199
+     }
+    },
+    "3": {
+     "Karuhatan/Valenzuela": {
+      "C-3 Road/5th Ave.": 238,
+      "Malabon/Dagat-Dagatan": 238,
+      "R-10/Port of Manila": 238
+     },
+     "C-3 Road/5th Ave.": {
+      "Karuhatan/Valenzuela": 238,
+      "Harbor Link Interchange": 238
+     },
+     "Malabon/Dagat-Dagatan": {
+      "Karuhatan/Valenzuela": 238
+     },
+     "R-10/Port of Manila": {
+      "Karuhatan/Valenzuela": 238,
+      "Harbor Link Interchange": 238
+     },
+     "Harbor Link Interchange": {
+      "C-3 Road/5th Ave.": 238,
+      "R-10/Port of Manila": 238
+     }
+    }
+   },
+   "notes": [
+    "TRB publishes no Harbor Link page; plazas and fees are Toll PH's (toll.ph, 8 Nov 2026).",
+    "Toll PH has P0 for class 1 from Harbor Link Interchange; P79 here, the same as from Karuhatan/Valenzuela (classes 2 and 3 match it too).",
+    "Toll PH lists no fee from Harbor Link Interchange to Malabon/Dagat-Dagatan, nor between C-3, Malabon and R-10."
    ]
   },
   {
@@ -5502,6 +5599,26 @@
    {
     "network": "skyway-3",
     "plaza": "Buendia"
+   }
+  ],
+  [
+   {
+    "network": "nlex-harbor-link",
+    "plaza": "Harbor Link Interchange"
+   },
+   {
+    "network": "nlex-sctex",
+    "plaza": "Karuhatan"
+   }
+  ],
+  [
+   {
+    "network": "nlex-harbor-link",
+    "plaza": "C-3 Road/5th Ave."
+   },
+   {
+    "network": "nlex-slex-connector",
+    "plaza": "C-3 Road/5th Ave."
    }
   ],
   [
