@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 7
+VERSION = 8
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -44,7 +44,8 @@ NAMES = {
     },
     'skyway-slex-mcx': {
         'SKY': 'Skyway', 'MAG': 'Magallanes', 'C-5': 'C-5', 'BIC': 'Bicutan', 'SUC': 'Sucat',
-        'ALA': 'Alabang', 'FIL': 'Filinvest', 'MCX': "Muntinlupa-Cavite X'way",
+        'ALA': 'Alabang', 'FIL': 'Filinvest', 'MCX': "Muntinlupa-Cavite Expressway",
+        "Muntinlupa-Cavite X'way": 'Muntinlupa-Cavite Expressway',
         'SUS HTS': 'Susana Heights', 'SNP': 'San Pedro', 'SWOODS': 'Southwoods', 'CAR': 'Carmona',
         'MAM': 'Mamplasan', 'STR': 'Sta. Rosa', 'ABI': 'ABI/Greenfield', 'CAB': 'Cabuyao',
         'SIL': 'Silangan', 'CAL': 'Calamba', 'STOMAS': 'Sto. Tomas',
@@ -101,7 +102,7 @@ NOTES = {
 # between the C5 Link and the main line).
 ORDER = {
     'skyway-slex-mcx': ['Skyway', 'Magallanes', 'C-5', 'Merville', 'Bicutan', 'Sucat', 'Alabang',
-                        'Filinvest', "Muntinlupa-Cavite X'way", 'Susana Heights', 'San Pedro',
+                        'Filinvest', "Muntinlupa-Cavite Expressway", 'Susana Heights', 'San Pedro',
                         'Southwoods', 'Carmona', 'Mamplasan', 'Sta. Rosa', 'ABI/Greenfield',
                         'Cabuyao', 'Silangan', 'Calamba', 'Sto. Tomas'],
     'cavitex': ['Kawit', 'Bacoor/Zapote', 'Parañaque/Sucat', 'Roxas Blvd.', 'Merville', 'Taguig'],
@@ -171,7 +172,7 @@ ROADS = {
     },
     'skyway-slex-mcx': {
         'Skyway': ['Skyway'],
-        'MCX': ["Muntinlupa-Cavite X'way"],
+        'MCX': ["Muntinlupa-Cavite Expressway"],
         'SLEX': ['Magallanes', 'C-5', 'Merville', 'Bicutan', 'Sucat', 'Alabang', 'Filinvest',
                  'Susana Heights', 'San Pedro', 'Southwoods', 'Carmona', 'Mamplasan', 'Sta. Rosa',
                  'ABI/Greenfield', 'Cabuyao', 'Silangan', 'Calamba', 'Sto. Tomas'],
