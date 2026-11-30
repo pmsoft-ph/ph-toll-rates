@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 1
+VERSION = 2
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -101,6 +101,28 @@ def tables_of(block):
     return out
 
 
+def road_order(tables, name, seen):
+    """Plazas in the order they sit along the road, for pick lists.
+
+    TRB's column headers run along the road but leave out plazas that only
+    appear as rows (e.g. NLEX's Tabang and Sta. Ines, or the last plaza of
+    a lower-triangle table). Each of those goes right after the row above
+    it; anything else (another table's extra plaza) goes at the end.
+    """
+    first = tables[0]
+    order = []
+    for c in first[0][1:]:
+        if name(c) not in order:
+            order.append(name(c))
+    prev = None
+    for r in first[1:]:
+        p = name(r[0])
+        if p not in order:
+            order.insert(order.index(prev) + 1 if prev in order else 0, p)
+        prev = p
+    return order + [p for p in seen if p not in order]
+
+
 def build(source_path):
     text = open(source_path, encoding='utf-8').read()
     blocks = {}
@@ -144,7 +166,7 @@ def build(source_path):
                             if old is not None and old != v:
                                 warnings.append(f'{meta["id"]} class {cls}: {x} -> {y} is both {old} and {v}')
                             fees[cls][x][y] = v
-            net['plazas'] = plazas
+            net['plazas'] = road_order(tables, name, plazas)
             net['fees'] = fees
         if meta['id'] in NOTES:
             net['notes'] = NOTES[meta['id']]

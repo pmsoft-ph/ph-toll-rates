@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -19,8 +19,8 @@
    "kind": "matrix",
    "source": "https://trb.gov.ph/index.php/toll-rates/nlex-toll-rate",
    "plazas": [
-    "Mindanao Avenue",
     "Balintawak",
+    "Mindanao Avenue",
     "Karuhatan",
     "Valenzuela",
     "Meycauayan",
@@ -2862,10 +2862,10 @@
    "source": "https://trb.gov.ph/index.php/toll-rates/slex-toll-rate",
    "plazas": [
     "Merville",
-    "Magallanes",
-    "Bicutan",
     "Skyway",
+    "Magallanes",
     "C-5",
+    "Bicutan",
     "Sucat",
     "Alabang",
     "Filinvest",
@@ -4039,10 +4039,10 @@
     "Buendia",
     "Quirino",
     "Plaza Azul/Nagtahan",
+    "E. Rodriguez",
     "Quezon Avenue",
     "A.Bonifacio-Balintawak",
     "NLEX",
-    "E. Rodriguez",
     "Plaza Dilao"
    ],
    "fees": {
@@ -4229,8 +4229,8 @@
    "kind": "matrix",
    "source": "https://trb.gov.ph/index.php/toll-rates/star-tollway-toll-rate",
    "plazas": [
-    "Tanauan",
     "Sto. Tomas",
+    "Tanauan",
     "Malvar",
     "Sto. Toribio",
     "Lipa",
@@ -4422,8 +4422,8 @@
    "kind": "matrix",
    "source": "https://trb.gov.ph/index.php/toll-rates/tplex-toll-rate",
    "plazas": [
-    "Victoria",
     "La Paz",
+    "Victoria",
     "Gerona",
     "Paniqui",
     "Moncada",
