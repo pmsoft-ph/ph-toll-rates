@@ -21,6 +21,7 @@ matrices, as one JSON file for apps to download.
       "effective": "2026-01-20",// null when TRB gives none
       "kind": "matrix",         // "matrix" | "directional" | "flat"
       "plazas": ["Mindanao Avenue", "Balintawak", ...],
+      "roads": { "Balintawak": "NLEX", "Tarlac": "SCTEX" }, // optional
       "fees": { "1": { "Balintawak": { "Sta. Ines": 440, ... } } },
       "notes": ["..."]
     }
@@ -28,6 +29,8 @@ matrices, as one JSON file for apps to download.
 }
 ```
 
+- `roads`: which road each plaza is on, for tables that cover several
+  (NLEX-SCTEX, Skyway-SLEX-MCX). Missing = the network's own name.
 - `matrix`: same fee both ways; `fees[class][entry][exit]`.
 - `directional`: only the listed direction has a fee (Skyway Stage 3,
   NAIAX).

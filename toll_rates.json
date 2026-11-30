@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "source": "https://trb.gov.ph/index.php/toll-rates/",
  "sourceCopy": "trb_2026-12-01.txt",
  "currency": "PHP",
@@ -2846,6 +2846,39 @@
      }
     }
    },
+   "roads": {
+    "Balintawak": "NLEX",
+    "Mindanao Avenue": "NLEX",
+    "Karuhatan": "NLEX",
+    "Valenzuela": "NLEX",
+    "Meycauayan": "NLEX",
+    "Marilao": "NLEX",
+    "Ciudad de Victoria": "NLEX",
+    "Bocaue": "NLEX",
+    "Tambubong": "NLEX",
+    "Balagtas": "NLEX",
+    "Tabang": "NLEX",
+    "Sta. Rita": "NLEX",
+    "Pulilan": "NLEX",
+    "San Simon": "NLEX",
+    "San Fernando": "NLEX",
+    "Mexico": "NLEX",
+    "Angeles": "NLEX",
+    "Dau": "NLEX",
+    "Sta. Ines": "NLEX",
+    "Tipo/SFEX": "SCTEX",
+    "Dinalupihan": "SCTEX",
+    "Floridablanca": "SCTEX",
+    "Porac": "SCTEX",
+    "Clark South": "SCTEX",
+    "Mabalacat (Mabiga)": "SCTEX",
+    "Clark North": "SCTEX",
+    "Dolores": "SCTEX",
+    "Bamban (New Clark City)": "SCTEX",
+    "Concepcion": "SCTEX",
+    "San Miguel": "SCTEX",
+    "Tarlac": "SCTEX"
+   },
    "notes": [
     "One integrated matrix: a trip within NLEX and SCTEX pays once.",
     "Balintawak to Marilao is an open system: one flat fee whichever of those plazas you use.",
@@ -2861,10 +2894,10 @@
    "kind": "matrix",
    "source": "https://trb.gov.ph/index.php/toll-rates/slex-toll-rate",
    "plazas": [
-    "Merville",
     "Skyway",
     "Magallanes",
     "C-5",
+    "Merville",
     "Bicutan",
     "Sucat",
     "Alabang",
@@ -4023,6 +4056,28 @@
       "Calamba": 111
      }
     }
+   },
+   "roads": {
+    "Skyway": "Skyway",
+    "Magallanes": "SLEX",
+    "C-5": "SLEX",
+    "Merville": "SLEX",
+    "Bicutan": "SLEX",
+    "Sucat": "SLEX",
+    "Alabang": "SLEX",
+    "Filinvest": "SLEX",
+    "Muntinlupa-Cavite X'way": "MCX",
+    "Susana Heights": "SLEX",
+    "San Pedro": "SLEX",
+    "Southwoods": "SLEX",
+    "Carmona": "SLEX",
+    "Mamplasan": "SLEX",
+    "Sta. Rosa": "SLEX",
+    "ABI/Greenfield": "SLEX",
+    "Cabuyao": "SLEX",
+    "Silangan": "SLEX",
+    "Calamba": "SLEX",
+    "Sto. Tomas": "SLEX"
    },
    "notes": [
     "One integrated matrix covering Skyway Stages 1-2, SLEX and MCX."

@@ -13,7 +13,7 @@ import sys
 
 # Bump on every published change. The app only takes a file whose version
 # is higher than the one it has.
-VERSION = 6
+VERSION = 7
 
 TRB = 'https://trb.gov.ph/index.php/toll-rates/'
 
@@ -100,6 +100,10 @@ NOTES = {
 # Road order where TRB's table doesn't give it (its CAVITEX columns jump
 # between the C5 Link and the main line).
 ORDER = {
+    'skyway-slex-mcx': ['Skyway', 'Magallanes', 'C-5', 'Merville', 'Bicutan', 'Sucat', 'Alabang',
+                        'Filinvest', "Muntinlupa-Cavite X'way", 'Susana Heights', 'San Pedro',
+                        'Southwoods', 'Carmona', 'Mamplasan', 'Sta. Rosa', 'ABI/Greenfield',
+                        'Cabuyao', 'Silangan', 'Calamba', 'Sto. Tomas'],
     'cavitex': ['Kawit', 'Bacoor/Zapote', 'Parañaque/Sucat', 'Roxas Blvd.', 'Merville', 'Taguig'],
 }
 
@@ -150,6 +154,28 @@ PLAZA_TRIPS = {
             ('España', 'C-3 Road/5th Ave.', 'Any trip', True),
         ],
     ),
+}
+
+# Which road each plaza is on, where one TRB table covers several
+# (apps show this instead of the table's combined name). Plazas not
+# listed are on the network's own road.
+ROADS = {
+    'nlex-sctex': {
+        'NLEX': ['Balintawak', 'Mindanao Avenue', 'Karuhatan', 'Valenzuela', 'Meycauayan',
+                 'Marilao', 'Ciudad de Victoria', 'Bocaue', 'Tambubong', 'Balagtas', 'Tabang',
+                 'Sta. Rita', 'Pulilan', 'San Simon', 'San Fernando', 'Mexico', 'Angeles', 'Dau',
+                 'Sta. Ines'],
+        'SCTEX': ['Tipo/SFEX', 'Dinalupihan', 'Floridablanca', 'Porac', 'Clark South',
+                  'Mabalacat (Mabiga)', 'Clark North', 'Dolores', 'Bamban (New Clark City)',
+                  'Concepcion', 'San Miguel', 'Tarlac'],
+    },
+    'skyway-slex-mcx': {
+        'Skyway': ['Skyway'],
+        'MCX': ["Muntinlupa-Cavite X'way"],
+        'SLEX': ['Magallanes', 'C-5', 'Merville', 'Bicutan', 'Sucat', 'Alabang', 'Filinvest',
+                 'Susana Heights', 'San Pedro', 'Southwoods', 'Carmona', 'Mamplasan', 'Sta. Rosa',
+                 'ABI/Greenfield', 'Cabuyao', 'Silangan', 'Calamba', 'Sto. Tomas'],
+    },
 }
 
 # Changes TRB has approved that its rate page doesn't show yet. Each adds
@@ -293,6 +319,11 @@ def build(source_path):
             net['kind'] = 'directional' if one_way else 'matrix'
             net['plazas'] = spec['plazas']
             net['fees'] = fees
+        if meta['id'] in ROADS:
+            roads = {p: road for road, ps in ROADS[meta['id']].items() for p in ps}
+            for p in set(roads) ^ set(net['plazas']):
+                warnings.append(f'{meta["id"]}: ROADS and plazas differ at {p}')
+            net['roads'] = {p: roads[p] for p in net['plazas'] if p in roads}
         if meta['id'] in NOTES:
             net['notes'] = NOTES[meta['id']]
         networks.append(net)
